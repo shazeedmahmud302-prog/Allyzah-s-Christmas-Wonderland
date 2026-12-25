@@ -235,9 +235,8 @@ body {
 .welcome-photo { position: relative; display: grid; width: 172px; height: 232px; place-items: center; margin: 0; padding: 7px; border: 1px solid #d6b780; outline: 1px solid rgb(247 239 227 / 45%); outline-offset: 4px; background: #152438; animation: welcome-portrait-float 2.8s ease-in-out infinite; }
 .photo-frame-inner { display: grid; width: 100%; height: 100%; align-content: center; justify-items: center; gap: 11px; border: 1px solid rgb(230 201 153 / 35%); color: #e5d2b2; }
 .photo-frame-inner.has-photo { position: relative; display: block; overflow: hidden; border: 1px solid rgb(230 201 153 / 35%); }
-.allyzah-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.allyzah-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .photo-frame-inner svg { width: 35px; height: 35px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
-.santa-hat-overlay { position: absolute; z-index: 4; top: -25px; right: -29px; width: 170px; height: auto; max-width: none; filter: drop-shadow(0 2px 2px rgb(26 15 17 / 30%)); pointer-events: none; transform: rotate(14deg); }
 .message-kicker { color: #e8cb98; font-size: 10px; font-weight: 600; letter-spacing: .19em; }
 .message-copy h1 { margin: 15px 0 13px; font-size: clamp(40px, 4.4vw, 58px); font-weight: 400; line-height: 1.03; }
 .message-copy h1 em { color: #edcfaa; font-weight: 400; }
@@ -281,7 +280,6 @@ body {
   .personal-welcome-page.is-inside-village .personal-welcome-header .music-player { top: 71px; }
   .personal-message { grid-template-columns: 106px minmax(0, 1fr); gap: 19px; width: calc(100% - 30px); margin-top: 51px; padding: 24px 18px; }
   .welcome-photo { width: 96px; height: 138px; padding: 5px; }
-  .santa-hat-overlay { top: -17px; right: -16px; width: 108px; }
   .photo-frame-inner { gap: 8px; }
   .photo-frame-inner svg { width: 27px; height: 27px; }
   .message-kicker { font-size: 8px; letter-spacing: .11em; }
@@ -293,7 +291,6 @@ body {
 @media (max-width: 390px) {
   .personal-message { grid-template-columns: 82px minmax(0, 1fr); gap: 14px; padding: 19px 13px; }
   .welcome-photo { width: 76px; height: 116px; }
-  .santa-hat-overlay { top: -17px; right: -15px; width: 90px; }
   .message-copy h1 { font-size: 28px; }
   .message-kicker { font-size: 7px; }
 }
@@ -580,4 +577,94 @@ body {
 /* Single-document stage layout */
 .app-screen { min-height: 100svh; }
 .app-screen[hidden] { display: none !important; }
+
+/* On phones, keep the wordmark, navigation and music control in separate rows. */
+@media (max-width: 700px) {
+  .personal-welcome-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 42px 36px;
+    height: 88px;
+    padding: 4px 10px;
+  }
+  .welcome-back { top: 12px; left: 10px; transform: none; }
+  .welcome-brand {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    max-width: calc(100% - 68px);
+    overflow: hidden;
+    font-size: clamp(12px, 3.8vw, 15px);
+    text-overflow: ellipsis;
+    transform: none;
+  }
+  .personal-welcome-header .music-player {
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    display: flex;
+    width: max-content;
+    gap: 8px;
+  }
+  .personal-welcome-header .music-track {
+    width: auto;
+    min-width: 36px;
+    max-width: none;
+    flex: 0 0 auto;
+    overflow: visible;
+    font-size: 10px;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .interior-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 40px 40px;
+    height: 96px;
+    padding: 4px 10px;
+  }
+  .interior-wordmark {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    max-width: calc(100% - 16px);
+    overflow: hidden;
+    font-size: clamp(13px, 3.8vw, 15px);
+    text-overflow: ellipsis;
+  }
+  .header-navigation {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    align-self: center;
+    gap: 6px;
+  }
+  .back-to-entrance, .header-back { min-height: 30px; padding: 5px 7px; font-size: 11px; }
+  .music-player {
+    position: absolute;
+    top: 52px;
+    right: 10px;
+    bottom: auto;
+    left: auto;
+    display: flex;
+    width: max-content;
+    gap: 6px;
+  }
+  .music-track {
+    width: auto;
+    min-width: 36px;
+    max-width: none;
+    flex: 0 0 auto;
+    overflow: visible;
+    font-size: 10px;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+  .interior-world { height: calc(100svh - 96px); }
+}
 
