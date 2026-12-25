@@ -75,19 +75,13 @@ body {
   overflow: hidden;
   border: 1px solid rgb(255 243 218 / 70%);
   border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 68% 22%, rgb(255 249 227 / 88%) 0 2%, transparent 3%),
-    radial-gradient(ellipse at 32% 62%, rgb(163 132 109 / 18%) 0 8%, transparent 9%),
-    radial-gradient(ellipse at 67% 69%, rgb(167 137 115 / 20%) 0 11%, transparent 12%),
-    radial-gradient(ellipse at 48% 35%, rgb(255 249 229 / 72%), transparent 50%),
-    radial-gradient(circle at 38% 35%, #fff0d5, #e9c99f 70%, #c7a781);
-  box-shadow: 0 0 28px 7px rgb(255 223 177 / 19%), inset -12px -12px 28px rgb(114 85 70 / 22%);
+  background: radial-gradient(circle at 34% 30%, #fff5df 0, #f2dfbd 58%, #d2b48d 100%);
+  box-shadow: 0 0 42px 10px rgb(255 223 177 / 24%), inset -12px -12px 28px rgb(114 85 70 / 15%);
 }
-.moon span, .moon i, .moon b { position: absolute; display: block; border-radius: 50%; background: rgb(161 125 102 / 14%); box-shadow: inset 1px 2px 5px rgb(112 81 67 / 12%); }
-.moon span { top: 23%; left: 27%; width: 17%; height: 13%; }.moon i { top: 52%; left: 58%; width: 21%; height: 18%; }.moon b { top: 72%; left: 29%; width: 9%; height: 7%; }
+.moon span, .moon i, .moon b { display: none; }
 
-.sleigh { position: absolute; z-index: 6; top: 13%; right: clamp(3%, 7vw, 110px); width: clamp(300px, 36vw, 485px); overflow: visible; color: #1b1b24; filter: drop-shadow(0 0 5px rgb(240 213 175 / 24%)); transform: rotate(-3deg); }
-.reindeer { color: #171a23; }
+.sleigh { position: absolute; z-index: 6; top: 7%; right: clamp(3%, 5vw, 80px); width: clamp(260px, 32vw, 430px); overflow: visible; color: #1b1b24; filter: drop-shadow(0 0 5px rgb(240 213 175 / 24%)); transform: rotate(-2deg); }
+.reindeer { color: #292321; }
 .sack { fill: #7c252e; stroke: #321e25; stroke-width: 2; }
 .sack-tie { fill: none; stroke: #d6b17d; stroke-width: 2; stroke-linecap: round; }
 .sleigh-body { fill: #7a1e2a; stroke: #251c25; stroke-width: 3; }
@@ -169,9 +163,9 @@ body {
   .wordmark { gap: 10px; font-size: 14px; }
   .wordmark-star { font-size: 23px; }
   .scene { min-height: 610px; }
-  .moon { top: 12%; right: 7%; width: clamp(128px, 37vw, 180px); }
-  .moon-halo { top: 12%; right: 2%; width: 210px; }
-  .sleigh { top: 14%; right: 0; width: clamp(280px, 72vw, 410px); }
+  .moon { top: 8%; right: 7%; width: clamp(132px, 34vw, 175px); }
+  .moon-halo { top: 8%; right: 2%; width: 195px; }
+  .sleigh { top: 2%; right: 0; width: clamp(220px, 68vw, 300px); }
   .welcome { top: 49%; min-height: auto; padding: 25px 18px 22px; border-radius: 18px; }
   .welcome-flourish { margin-bottom: 11px; }
   .welcome h1 { font-size: clamp(28px, 7.4vw, 36px); }
